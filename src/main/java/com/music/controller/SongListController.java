@@ -18,7 +18,8 @@ public class SongListController {
     @Autowired
     private SongListService songListService;
 
-    // 查询所有
+
+    // 查询所有1
     @GetMapping("/list")
     public Result<List<SongList>> list() {
         return songListService.listAll();
