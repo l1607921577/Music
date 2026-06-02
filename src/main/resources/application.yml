@@ -1,0 +1,67 @@
+# tomcat配置
+server:
+  port: 8088  #tomcat端口号
+
+
+# 数据源
+spring:
+  datasource:
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/music_db?useSSL=false&useUnicode=true&characterEncoding=utf8
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.alibaba.druid.pool.DruidDataSource  # 指定使用Druid数据源连接池
+    # Druid专属配置
+    druid:
+      initial-size: 5 #初始化连接数
+      min-idle: 5 # 最小空闲连接数
+      max-active: 20 #最大活跃连接数
+      max-wait: 60000 #获取连接时最大等待时间(毫秒)
+      # ============Druid监控配置================
+      # 1.开启web监控
+      web-stat-filter:
+        enabled: true
+      # 2.开启SQL监控
+      filter:
+        stat:
+          enabled: true
+        # 开启SQL防火墙
+        wall:
+          enabled: true
+      # 3.Druid监控页面配置
+      stat-view-servlet:
+        enabled: true   # 开启监控页面
+        url-pattern: /druid/* # 页面监控访问地址
+        login-username: admin # 监控页面登录账号
+        login-password: 1q2w3e4r # 登录密码
+        allow: 127.0.0.1 #允许访问的IP地址 (默认所有IP都可以访问)
+        deny:  # 禁止访问的IP
+        reset-enable: false #是否允许重置监控数据 ,建议不允许
+
+# mybatis-plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.music.entity #实体类包名别名
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl #控制台日志打印
+    map-underscore-to-camel-case: true #开启驼峰命名自动转换(数据库下划线->实体类驼峰命名)
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
